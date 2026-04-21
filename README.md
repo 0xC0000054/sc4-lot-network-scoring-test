@@ -2,9 +2,21 @@
 
 A DLL Plugin for SimCity 4 that experiments with modifying the game's growable RCI network connection scoring.
 
+The game uses the score value to sort the tract developer's lot candidates, with lots that have a lower score being given higher priority.
+
+In the base game the commercial zone network scoring is not used due to a possible Maxis typo, which this DLL fixes.
+
+The DLL also adds network scoring for streets, with a default weight of 0 to preserve base game behavior.
+It appears likely Maxis intended to make residential zones favor streets and dirt roads to offset the existing bias
+those zones have against road, one way road, avenue, and rail.
+But this was never implemented in the final game, likely due to dirt roads being cut.
+The DLL modifies the game to no longer count the number of dirt roads due to NAM having repurposed that network type.
+
+The network scoring weights can be configured in _SC4LotNetworkScoringTest.ini_, see the comments in that file for details. 
+
 ## Download
 
-The plugin can be downloaded from the Releases tab: https://github.com/0xC0000054/sc4-lua-extensions/releases
+The plugin can be downloaded from the Releases tab: https://github.com/0xC0000054/sc4-lot-network-scoring-test/releases
 
 ## System Requirements
 
